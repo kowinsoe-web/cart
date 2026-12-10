@@ -71,6 +71,7 @@
       font-size: 15px;
       font-weight: 500;
       transition: 0.2s;
+      cursor: pointer;
     }
     .link-btn:active { transform: scale(0.98); background: #334155; }
   </style>
@@ -90,8 +91,8 @@
       <a href="tel:09459127830" class="link-btn">📞 ဖုန်းခေါ်ရန် (09459127830)</a>
       <a href="viber://chat?number=%2B959691125106" class="link-btn">💬 Viber (09691125106)</a>
       <a href="https://t.me/+959691125106" target="_blank" class="link-btn">✈️ Telegram (09691125106)</a>
-      <a href="https://www.facebook.com/share/1KnoiCtNbL/" target="_blank" class="link-btn">🌐 Facebook ကြည့်ရန်</a>
-      <a href="https://www.tiktok.com/@kowinsoeuwinsoe" target="_blank" class="link-btn">🎵 TikTok (@kowinsoeuwinsoe)</a>
+      <a href="https://www.facebook.com/share/1KnoiCtNbL/" onclick="openFacebook(event)" class="link-btn">🌐 Facebook ကြည့်ရန်</a>
+      <a href="https://www.tiktok.com/@kowinsoeuwinsoe" onclick="openTikTok(event)" class="link-btn">🎵 TikTok (@kowinsoeuwinsoe)</a>
     </div>
   </div>
 
@@ -116,6 +117,38 @@
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
+    }
+
+    function openFacebook(e) {
+      e.preventDefault();
+      const webUrl = "https://www.facebook.com/share/1KnoiCtNbL/";
+      const isAndroid = /Android/i.test(navigator.userAgent);
+      const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+      if (isAndroid) {
+        window.location.href = "intent://www.facebook.com/share/1KnoiCtNbL/#Intent;package=com.facebook.katana;scheme=https;end;";
+      } else if (isIOS) {
+        window.location.href = "fb://facewebmodal/f?href=" + encodeURIComponent(webUrl);
+        setTimeout(() => { window.location.href = webUrl; }, 1500);
+      } else {
+        window.open(webUrl, "_blank");
+      }
+    }
+
+    function openTikTok(e) {
+      e.preventDefault();
+      const webUrl = "https://www.tiktok.com/@kowinsoeuwinsoe";
+      const isAndroid = /Android/i.test(navigator.userAgent);
+      const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+      if (isAndroid) {
+        window.location.href = "intent://www.tiktok.com/@kowinsoeuwinsoe#Intent;package=com.zhiliaoapp.musically;scheme=https;end;";
+      } else if (isIOS) {
+        window.location.href = "snssdk1233://user/profile/@kowinsoeuwinsoe";
+        setTimeout(() => { window.location.href = webUrl; }, 1500);
+      } else {
+        window.open(webUrl, "_blank");
+      }
     }
   </script>
 
