@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Win Soe - Digital Business Card</title>
+  <title>Ko Win Soe (ရှမ်းရိုးမ) - Digital Business Card</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body {
@@ -39,8 +39,7 @@
       margin: 0 auto 16px;
       border: 3px solid #38bdf8;
     }
-    h1 { font-size: 24px; margin-bottom: 4px; color: #ffffff; }
-    .role { color: #38bdf8; font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+    h1 { font-size: 22px; margin-bottom: 12px; color: #ffffff; line-height: 1.4; }
     .bio { color: #94a3b8; font-size: 13px; margin-bottom: 24px; line-height: 1.5; }
     .btn-primary {
       display: block;
@@ -80,8 +79,7 @@
 
   <div class="card">
     <div class="avatar">WS</div>
-    <h1>Win Soe</h1>
-    <div class="role">Digital Creator & App Developer</div>
+    <h1>Ko Win Soe (ရှမ်းရိုးမ)</h1>
     <p class="bio">ဆက်သွယ်လိုပါက အောက်ပါခလုတ်များမှတစ်ဆင့် တိုက်ရိုက်ဆက်သွယ်နိုင်ပါသည်။</p>
 
     <!-- Contact Save ခလုတ် -->
@@ -102,9 +100,8 @@
       const vcard = [
         "BEGIN:VCARD",
         "VERSION:3.0",
-        "N:Soe;Win;;;",
-        "FN:Win Soe",
-        "ORG:Digital Creator & App Developer",
+        "N:Soe;Ko Win;;;",
+        "FN:Ko Win Soe (ရှမ်းရိုးမ)",
         "TEL;TYPE=CELL,VOICE:09459127830",
         "TEL;TYPE=WORK,VOICE:09691125106",
         "URL:https://www.facebook.com/share/1KnoiCtNbL/",
@@ -115,7 +112,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "Win_Soe.vcf";
+      a.download = "Ko_Win_Soe.vcf";
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
