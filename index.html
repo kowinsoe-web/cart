@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ko Win Soe (ရှမ်းရိုးမ) - Digital Business Card</title>
+  <title>Ko Win Soe - Digital Business Card</title>
   <!-- Google Fonts စာလုံးအလှ -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,18 +49,16 @@
       -webkit-text-fill-color: transparent;
       line-height: 1.4;
     }
-    /* ဆက်သွယ်ရန် စာသား (စာလုံးအလှ + စာလုံးအကြီး) */
     .bio {
       font-family: 'Noto Serif Myanmar', 'Padauk', serif;
       color: #e0f2fe;
-      font-size: 16.5px;
+      font-size: 16px;
       font-weight: 700;
-      margin-bottom: 24px;
-      line-height: 1.75;
+      margin-bottom: 22px;
+      line-height: 1.7;
       letter-spacing: 0.3px;
       text-shadow: 0 2px 10px rgba(56, 189, 248, 0.35);
     }
-    /* Save Contact ခလုတ် (ရွှေလိမ္မော်ရောင်) */
     .btn-primary {
       display: block;
       width: 100%;
@@ -94,10 +92,14 @@
       transition: transform 0.2s, box-shadow 0.2s;
       cursor: pointer;
       border: 1px solid rgba(255, 255, 255, 0.15);
+      width: 100%;
     }
     .link-btn:active { transform: scale(0.97); }
 
-    /* ခလုတ်တစ်ခုချင်းစီ အရောင်ခွဲခြားခြင်း */
+    .btn-shop {
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      box-shadow: 0 6px 15px rgba(239, 68, 68, 0.4);
+    }
     .btn-phone {
       background: linear-gradient(135deg, #10b981, #059669);
       box-shadow: 0 6px 15px rgba(16, 185, 129, 0.35);
@@ -119,13 +121,46 @@
       border: 1px solid #f43f5e;
       box-shadow: 0 6px 15px rgba(244, 63, 94, 0.3);
     }
+
+    /* လိပ်စာပြမည့် အကွက် */
+    .address-box {
+      display: none;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid #f59e0b;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: -4px;
+      text-align: center;
+      animation: fadeIn 0.25s ease;
+    }
+    .address-box p {
+      font-family: 'Padauk', sans-serif;
+      font-size: 15.5px;
+      color: #fef08a;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+    .map-mini-btn {
+      display: inline-block;
+      background: #ef4444;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 8px;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
   </style>
 </head>
 <body>
 
   <div class="card">
     <img src="FB_IMG_1745742039111.jpg" alt="Ko Win Soe" class="avatar-img" />
-    <h1>Ko Win Soe (ရှမ်းရိုးမ)</h1>
+    <h1>Ko Win Soe</h1>
     <p class="bio">ဆက်သွယ်လိုပါက အောက်ပါခလုတ်များမှတစ်ဆင့် တိုက်ရိုက်ဆက်သွယ်နိုင်ပါသည်။</p>
 
     <!-- Contact Save ခလုတ် -->
@@ -133,6 +168,15 @@
 
     <!-- တိုက်ရိုက်ဆက်သွယ်ရန် ရောင်စုံခလုတ်များ -->
     <div class="links">
+      <!-- ရှမ်းရိုးမဖိနပ်ဆိုင် ခလုတ် -->
+      <button type="button" onclick="toggleAddress()" class="link-btn btn-shop">📍 ရှမ်းရိုးမဖိနပ်ဆိုင်</button>
+      
+      <!-- ခလုတ်နှိပ်လျှင် ပေါ်လာမည့် တည်နေရာလိပ်စာ -->
+      <div id="shopAddress" class="address-box">
+        <p><strong>ရှမ်းရိုးမဖိနပ်ဆိုင်</strong><br>မိုးညှင်းမြို့</p>
+        <a href="https://maps.app.goo.gl/8K7pEcAmww68NxaP6?g_st=ac" target="_blank" class="map-mini-btn">🗺️ Google Maps ဖြင့်ကြည့်ရန်</a>
+      </div>
+
       <a href="tel:09459127830" class="link-btn btn-phone">📞 ဖုန်းခေါ်ရန်</a>
       <a href="viber://chat?number=%2B959691125106" class="link-btn btn-viber">💬 Viber</a>
       <a href="https://t.me/+959691125106" target="_blank" class="link-btn btn-telegram">✈️ Telegram</a>
@@ -142,15 +186,22 @@
   </div>
 
   <script>
+    function toggleAddress() {
+      const box = document.getElementById("shopAddress");
+      box.style.display = (box.style.display === "block") ? "none" : "block";
+    }
+
     function saveContact() {
       const vcard = [
         "BEGIN:VCARD",
         "VERSION:3.0",
         "N:Soe;Ko Win;;;",
-        "FN:Ko Win Soe (ရှမ်းရိုးမ)",
+        "FN:Ko Win Soe (ရှမ်းရိုးမဖိနပ်ဆိုင်)",
+        "ORG:ရှမ်းရိုးမဖိနပ်ဆိုင်",
+        "ADR;TYPE=WORK:;;မိုးညှင်းမြို့;;;;",
         "TEL;TYPE=CELL,VOICE:09459127830",
         "TEL;TYPE=WORK,VOICE:09691125106",
-        "URL:https://www.facebook.com/share/1KnoiCtNbL/",
+        "URL:https://maps.app.goo.gl/8K7pEcAmww68NxaP6?g_st=ac",
         "END:VCARD"
       ].join("\n");
 
