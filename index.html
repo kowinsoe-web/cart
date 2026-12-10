@@ -126,7 +126,7 @@
       const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
 
       if (isAndroid) {
-        window.location.href = "intent://www.facebook.com/share/1KnoiCtNbL/#Intent;package=com.facebook.katana;scheme=https;end;";
+        window.location.href = "intent://www.facebook.com/share/1KnoiCtNbL/#Intent;scheme=https;action=android.intent.action.VIEW;S.browser_fallback_url=" + encodeURIComponent(webUrl) + ";end;";
       } else if (isIOS) {
         window.location.href = "fb://facewebmodal/f?href=" + encodeURIComponent(webUrl);
         setTimeout(() => { window.location.href = webUrl; }, 1500);
@@ -142,7 +142,7 @@
       const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
 
       if (isAndroid) {
-        window.location.href = "intent://www.tiktok.com/@kowinsoeuwinsoe#Intent;package=com.zhiliaoapp.musically;scheme=https;end;";
+        window.location.href = "intent://www.tiktok.com/@kowinsoeuwinsoe#Intent;scheme=https;action=android.intent.action.VIEW;S.browser_fallback_url=" + encodeURIComponent(webUrl) + ";end;";
       } else if (isIOS) {
         window.location.href = "snssdk1233://user/profile/@kowinsoeuwinsoe";
         setTimeout(() => { window.location.href = webUrl; }, 1500);
