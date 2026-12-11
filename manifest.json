@@ -1,15 +1,22 @@
 {
   "name": "Ko Win Soe - ရှမ်းရိုးမဖိနပ်ဆိုင်",
   "short_name": "Ko Win Soe",
+  "description": "Ko Win Soe (ရှမ်းရိုးမဖိနပ်ဆိုင်) - Digital Business Card",
   "start_url": "/cart/",
+  "scope": "/cart/",
   "display": "standalone",
   "background_color": "#0f172a",
   "theme_color": "#1e1b4b",
   "icons": [
     {
       "src": "FB_IMG_1745742039111.jpg",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "FB_IMG_1745742039111.jpg",
       "sizes": "512x512",
-      "type": "image/jpeg"
+      "type": "image/png"
     }
   ]
 }
